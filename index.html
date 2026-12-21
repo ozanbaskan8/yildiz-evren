@@ -1,25 +1,13 @@
 <!DOCTYPE html>
-<!--
-  ==========================================================
-  YILDIZ AVI - tek dosyalik oyun (index.html)
-  Git yok? Sorun degil: sadece bu tek dosyayi yukle, bitti.
-  1) github.com > (+) > New repository > Create repository
-  2) "uploading an existing file" > index.html'i surukle-birak > Commit changes
-  3) Settings > Pages > Branch: main / root > Save
-  4) Adres: https://KULLANICI.github.io/DEPO-ADI/
-  Ek dosya, klasor, kutuphane, derleme veya internet gerekmez.
-  20 saniye, her yildiz 1 puan. Telefon + fare + eski tarayici uyumlu.
-  ==========================================================
--->
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#05060f">
-<meta name="description" content="Yıldız Avı - 20 saniyede kaç yıldız toplayabilirsin? Tek dosyalık, telefonda oynanabilir oyun.">
+<meta name="description" content="Yıldız Avı - 30 saniyede kaç yıldız toplayabilirsin? Tek dosyalık, telefonda oynanabilir oyun.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Yıldız Avı · 20 Saniye</title>
+<title>Yıldız Avı · 30 Saniye</title>
 <style>
 :root{
   --bg:#05060f;--ink:#eef2ff;--muted:#94a0c4;--gold:#ffd45e;--cyan:#67e8f9;
@@ -103,7 +91,7 @@ h1{margin:13px 0 6px;font-size:clamp(30px,9vw,42px);letter-spacing:.01em;
   <header id="hud">
     <div class="chip"><span class="label">PUAN</span><strong id="score">0</strong></div>
     <div class="timer">
-      <div class="timer-top"><span>SÜRE</span><span id="time">20,0</span></div>
+      <div class="timer-top"><span>SÜRE</span><span id="time">30,0</span></div>
       <div class="bar"><i id="bar"></i></div>
     </div>
     <button id="pause-btn" class="icon-btn" type="button" aria-label="Duraklat">❚❚</button>
@@ -111,9 +99,9 @@ h1{margin:13px 0 6px;font-size:clamp(30px,9vw,42px);letter-spacing:.01em;
   </header>
 
   <div id="overlay">    <section class="card" id="card-menu">
-      <span class="badge">★ 20 SANİYE</span>
+      <span class="badge">★ 30 SANİYE</span>
       <h1>Yıldız Avı</h1>
-      <p class="sub">Gökyüzünde beliren yıldızlara dokun. Her yıldız <b>1 puan</b>, süre sadece 20 saniye.</p>
+      <p class="sub">Gökyüzünde beliren yıldızlara dokun. Her yıldız <b>1 puan</b>, süre sadece 30 saniye.</p>
       <ul class="rules">
         <li><i>👆</i><span>Yıldızlara <b>parmağınla</b> ya da fareyle dokun.</span></li>
         <li><i>⏱</i><span>Her yıldız kısa bir süre görünür kalır, <b>hızlı ol</b>.</span></li>
@@ -152,7 +140,7 @@ h1{margin:13px 0 6px;font-size:clamp(30px,9vw,42px);letter-spacing:.01em;
   'use strict';
 
   /* ---------- Yardımcılar ---------- */
-  var ROUND = 20000;
+  var ROUND = 30000;
   var TAU = Math.PI * 2;
   function $(id) { return document.getElementById(id); }
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -539,7 +527,7 @@ h1{margin:13px 0 6px;font-size:clamp(30px,9vw,42px);letter-spacing:.01em;
     elFinal.textContent = String(S.score);
     elFinalBest.textContent = String(S.best);
     elAcc.textContent = '%' + (clicks ? Math.round((S.hits / clicks) * 100) : 100);
-    elRate.textContent = (S.score / 20).toFixed(1).replace('.', ',');
+    elRate.textContent = (S.score / (ROUND / 1000)).toFixed(1).replace('.', ',');
     setClass(elRecord, 'on', isRecord);
     refreshBest();
     hud.classList.remove('show');
